@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#315f4b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>本草養生｜中醫藥膳智慧推薦系統</title>
+<style>
+:root{--green:#315f4b;--green2:#547d65;--sage:#e8f0e8;--cream:#f8f7f0;--ink:#26372e;--muted:#718076;--line:#dce5dc;--gold:#c69a50;--white:#fff;--warn:#fff3df;--red:#a34d43}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
+header{background:linear-gradient(115deg,#244b3a,#5f8068);color:#fff;padding:25px max(22px,calc((100% - 1160px)/2));position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff35;border-radius:50%;right:8%;top:-150px;box-shadow:0 0 0 28px #ffffff0d,0 0 0 58px #ffffff0a}
+.brand{font-size:13px;letter-spacing:3px;color:#d9e8d8}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}.hero h1{font-size:clamp(25px,4vw,38px);margin:7px 0}.hero p{margin:0;color:#e1ebe2}.herbmark{font-size:56px;opacity:.9}
+.wrap{max-width:1160px;margin:24px auto;padding:0 18px 50px}.notice{background:#fff8e9;border:1px solid #ead8b3;padding:12px 16px;border-radius:12px;font-size:13px;color:#715a32;margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.tab{border:1px solid var(--line);background:#fff;color:var(--green);padding:10px 15px;border-radius:30px;cursor:pointer;font-weight:600}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:0 5px 22px #274b3510}.panel h2{font-size:21px;margin:0 0 5px;color:var(--green)}.sub{font-size:13px;color:var(--muted);margin:0 0 20px}
+.section-title{font-size:15px;color:var(--green);font-weight:700;border-left:4px solid #8eae91;padding-left:10px;margin:23px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:600;color:#526258}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e1d9;border-radius:10px;padding:11px 12px;background:#fcfdfb;font:inherit;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #547d651c}.unit{font-size:11px;color:var(--muted)}
+.checks{display:flex;flex-wrap:wrap;gap:9px}.check{display:flex;align-items:center;gap:7px;background:#f5f8f4;border:1px solid var(--line);padding:8px 11px;border-radius:10px;font-size:13px}.check input{accent-color:var(--green)}
+.question{padding:13px 0;border-bottom:1px solid #edf1ed}.question:last-child{border:0}.qtitle{font-weight:600;font-size:14px;margin-bottom:8px}.scale{display:flex;gap:7px;flex-wrap:wrap}.scale label{font-size:12px;background:#f5f8f4;padding:6px 10px;border-radius:8px;cursor:pointer}.scale input{accent-color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:10px;padding:11px 19px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer}.btn:hover{background:#244b3a}.btn.secondary{background:#edf3ed;color:var(--green)}.btn.gold{background:#b88b48}.hidden{display:none!important}
+.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#f4f8f3;padding:15px;border-radius:13px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:23px;color:var(--green);margin-top:4px}.pill{display:inline-block;border-radius:20px;background:#e9f1e8;color:var(--green);padding:4px 10px;font-size:12px;font-weight:700}
+.bar{height:9px;background:#e8eee8;border-radius:10px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:#78a181;border-radius:10px}
+.recipe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.recipe{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fff}.recipe h3{margin:0 0 5px;color:var(--green)}.recipe .meta{font-size:12px;color:var(--muted);margin-bottom:10px}.recipe p{font-size:13px;margin:8px 0}.recipe ul{font-size:13px;padding-left:19px;margin:7px 0}.tag{display:inline-block;background:#f5f1e6;color:#806437;border-radius:6px;padding:3px 7px;font-size:11px;margin:2px}
+.alert{padding:12px 14px;border-radius:11px;background:var(--warn);color:#735a2d;font-size:13px;margin:10px 0}.danger{background:#fff0ed;color:#8d3e35}.good{background:#edf6ed;color:#3d694a}
+.report{background:#fbfcf9;border:1px dashed #b9cbbb;border-radius:14px;padding:20px}.report h3{color:var(--green);margin-top:0}.report p,.report li{font-size:14px}
+footer{text-align:center;color:#89968b;font-size:12px;padding:22px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.resultgrid{grid-template-columns:1fr 1fr}.recipe-grid{grid-template-columns:1fr}.hero{align-items:flex-start}.herbmark{font-size:40px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.panel{padding:17px}.resultgrid{grid-template-columns:1fr 1fr}
+.tabs{position:fixed;z-index:20;bottom:0;left:0;right:0;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;box-shadow:0 -5px 20px #244b3a12}
+.tab{font-size:11px;padding:9px 3px;border-radius:10px;line-height:1.25}.wrap{padding-bottom:130px}}
+.source-note{font-size:12px;color:#68786d;background:#f5f8f4;border-left:3px solid #9bb59e;padding:9px 11px;border-radius:7px;margin:10px 0 14px}
+.refs li{margin:8px 0;font-size:13px}.refs a{color:#315f4b}
+.med-row{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:8px;align-items:end;background:#f7f9f6;border:1px solid var(--line);padding:10px;border-radius:12px;margin:8px 0}
+.med-row input{width:100%;min-width:0;padding:9px;border:1px solid #d8e1d9;border-radius:8px;font:inherit}
+.small-btn{border:0;border-radius:8px;padding:9px 11px;background:#f0e6df;color:#805146;cursor:pointer}
+.drug-candidates{display:grid;gap:10px;margin-top:12px}.drug-card{border:1px solid #dce8d9;border-radius:14px;background:#fbfdf9;padding:13px}.drug-card h4{margin:0 0 7px;color:#315f4b}.drug-card p{font-size:13px;margin:4px 0;overflow-wrap:anywhere}.drug-card .drug-meta{font-size:11px;color:#6b7b70}.drug-card label{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:9px}.drug-card input{width:18px;height:18px;accent-color:#426b55}.drug-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.drug-actions button{flex:1}
+@media(max-width:650px){.med-row{grid-template-columns:1fr 1fr}.med-row .field:first-child{grid-column:1/-1}}
+
+@media print{header,.tabs,.actions,.notice,.no-print,footer{display:none!important}body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.panel{box-shadow:none;break-inside:avoid}.hidden{display:block!important}#profile,#assessment,#checkup,#recommendations{display:none!important}#report{display:block!important}}
+
+/* App-like cover and phone presentation */
+body{background:#e9eee8}
+.cover-screen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:26px;background:radial-gradient(circle at 50% 30%,#78977d 0,#426b55 36%,#203f31 100%);color:#fff}
+.cover-screen:before,.cover-screen:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;width:72vw;height:72vw;max-width:760px;max-height:760px}
+.cover-screen:before{transform:scale(.78)}.cover-screen:after{transform:scale(1.04)}
+.cover-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:#d6e6cb18;filter:blur(3px)}
+.cover-leaf{position:absolute;color:#e3eddb24;font-size:clamp(90px,20vw,220px);line-height:1;pointer-events:none}
+.cover-leaf-a{left:4%;top:7%;transform:rotate(-22deg)}.cover-leaf-b{right:3%;bottom:8%;transform:rotate(22deg)}
+.cover-content{position:relative;z-index:1;text-align:center;width:min(100%,360px);padding:38px 24px 30px;border:1px solid #ffffff36;border-radius:30px;background:#ffffff0d;backdrop-filter:blur(8px);box-shadow:0 25px 80px #10281c40}
+.cover-mark{font-size:58px;margin-bottom:8px;filter:drop-shadow(0 6px 10px #10281c55)}
+.cover-en{font-size:10px;letter-spacing:5px;color:#dbe8d8}
+.cover-content h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:42px;letter-spacing:8px;margin:12px 0 13px;font-weight:600}
+.cover-line{width:48px;height:1px;background:#d4bd8d;margin:0 auto 20px}
+.cover-subtitle{font-size:14px;letter-spacing:1px;margin:0 0 10px;color:#f4f6ef}
+.cover-caption{font-size:11px;letter-spacing:1px;color:#d4e0d2;margin:0 0 32px}
+.cover-start{width:100%;border:1px solid #e1d2ae;background:#f4f0e3;color:#31523e;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 20px #142d2040}
+.cover-start span{font-size:18px;margin-left:10px}
+.cover-foot{font-size:9px;letter-spacing:2px;color:#d1dfcf;margin-top:26px}
+.phone-device{width:min(430px,calc(100vw - 24px));height:min(900px,calc(100dvh - 24px));min-height:560px;margin:12px auto;position:relative;border:8px solid #1c2922;border-radius:42px;overflow:hidden;background:var(--cream);box-shadow:0 22px 70px #172c2040}
+.phone-island{position:absolute;z-index:30;top:5px;left:50%;transform:translateX(-50%);width:92px;height:19px;border-radius:0 0 13px 13px;background:#1c2922;pointer-events:none}
+.app-shell{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--cream);position:relative}
+.app-shell header{padding:34px 22px 22px}
+.app-shell .hero h1{font-size:30px}
+.app-shell .herbmark{font-size:42px}
+.app-shell .wrap{max-width:none;margin:14px auto;padding:0 13px 100px}
+.app-shell .panel{padding:17px;border-radius:15px}
+.app-shell .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.app-shell .resultgrid{grid-template-columns:1fr 1fr}
+.app-shell .resultgrid .metric:last-child{grid-column:1/-1}
+.app-shell .recipe-grid{grid-template-columns:1fr}
+.app-shell .tabs{position:sticky;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px #244b3a12}
+.app-shell .tab{font-size:10px;line-height:1.25;padding:9px 2px;border-radius:10px;white-space:normal}
+.app-shell footer{padding:16px 8px 90px}
+.app-shell .notice{font-size:11px;padding:10px 12px}
+@media(max-width:480px){
+ .phone-device{width:100%;height:100dvh;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none}
+ .phone-island{top:0}
+ .app-shell header{padding-top:32px}
+ .cover-content{padding:34px 22px 28px}
+}
+@media(min-width:700px){
+ .phone-device{margin-top:12px}
+}
+@media print{
+ .cover-screen,.phone-island{display:none!important}
+ .phone-device{width:100%;height:auto;min-height:0;margin:0;border:0;border-radius:0;overflow:visible;box-shadow:none}
+ .app-shell{height:auto;overflow:visible}
+ .app-shell .tabs{display:none!important}
+}
+
+
+/* Page-specific source references */
+.page-sources{margin-top:24px;padding:16px 17px;background:#f5f8f3;border:1px solid #d7e4d7;border-radius:14px}
+.page-sources h3{font-size:15px;color:#315f4b;margin:0 0 9px}
+.page-sources p,.page-sources li{font-size:12px;line-height:1.7;color:#526257}
+.page-sources ol{margin:7px 0 0;padding-left:21px}
+.page-sources li{margin:5px 0}
+.page-sources a{color:#315f4b;text-decoration:underline;text-underline-offset:2px}
+.page-sources .qref{font-weight:700;color:#315f4b}
+.shopping-guide{margin-top:18px;padding:16px;background:#f8f7f0;border:1px solid #e4dfce;border-radius:14px}
+.shopping-guide h3{margin:0 0 8px;color:#315f4b;font-size:16px}
+.shopping-guide ul{padding-left:20px;margin:8px 0}
+.shopping-guide li{font-size:13px;margin:5px 0}
+
+
+/* ===== v6 親切易讀的全年齡 APP 視覺更新：只調整樣式，不更動原有內容與功能 ===== */
+:root{
+  --green:#426b55; --green2:#6f9677; --sage:#eaf3e8; --cream:#fbfaf4;
+  --ink:#293b31; --muted:#68796e; --line:#e1e9df; --gold:#d2a65f;
+  --white:#fff; --warn:#fff4df; --red:#a34d43;
+}
+body{background:#edf3eb;color:var(--ink);font-size:15px;line-height:1.75}
+.phone-device{border-color:#34483b;background:#fbfaf4;box-shadow:0 24px 80px #243e2d2b}
+.app-shell{background:#fbfaf4}
+.app-shell header{
+  background:linear-gradient(135deg,#456f58 0%,#719778 100%);
+  padding:38px 22px 25px;
+}
+.app-shell header:after{border-color:#ffffff35;box-shadow:0 0 0 28px #ffffff10,0 0 0 58px #ffffff08}
+.app-shell .brand{font-size:11px;letter-spacing:2px;color:#e4f0df}
+.app-shell .hero h1{font-size:29px;letter-spacing:1px}
+.app-shell .hero p{font-size:13px;color:#f0f5ed}
+.app-shell .herbmark{filter:drop-shadow(0 4px 5px #24452b30)}
+.app-shell .wrap{padding-left:15px;padding-right:15px}
+.app-shell .notice{
+  border:1px solid #ead9b6;background:#fff8e9;color:#70582f;
+  border-radius:15px;padding:13px 14px;font-size:12px;line-height:1.75;
+  box-shadow:0 3px 12px #9c7d3b0d
+}
+.app-shell .panel{
+  background:#fff;border:1px solid #e5ebe2;border-radius:20px;
+  padding:19px;box-shadow:0 5px 18px #365a3e0c
+}
+.app-shell .panel h2{font-size:21px;letter-spacing:.3px;color:#3f684e}
+.app-shell .sub{font-size:13px;line-height:1.7;color:#6e7f72}
+.app-shell .section-title{
+  display:flex;align-items:center;gap:9px;border:0;padding:0;margin:25px 0 13px;
+  color:#496f54;font-size:16px
+}
+.app-shell .section-title:before{
+  content:"";width:9px;height:25px;border-radius:8px;background:#a9c7a6;flex:0 0 9px
+}
+.app-shell .field{gap:7px}
+.app-shell .field label{font-size:14px;color:#46594c}
+.app-shell .field input,.app-shell .field select,.app-shell .field textarea{
+  min-height:46px;border:1.5px solid #dce6da;border-radius:13px;
+  background:#fcfdfb;padding:11px 13px;font-size:15px;line-height:1.5
+}
+.app-shell .field textarea{min-height:96px}
+.app-shell .field input:focus,.app-shell .field select:focus,.app-shell .field textarea:focus{
+  border-color:#78a37d;box-shadow:0 0 0 4px #78a37d22
+}
+.app-shell .checks{gap:9px}
+.app-shell .check{
+  min-height:43px;padding:9px 12px;border-radius:13px;background:#f6f9f4;
+  border-color:#e3ebe0;font-size:14px
+}
+.app-shell .check input,.app-shell .scale input{width:18px;height:18px;accent-color:#547f5d}
+.app-shell .question{padding:16px 0;border-bottom:1px solid #edf1eb}
+.app-shell .qtitle{font-size:15px;line-height:1.65;color:#34483a}
+.app-shell .scale{gap:8px}
+.app-shell .scale label{
+  min-width:42px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;
+  gap:5px;padding:8px 11px;border:1px solid #e2eae0;border-radius:12px;
+  background:#f6f9f4;font-size:13px
+}
+.app-shell .btn,.app-shell button.btn{
+  min-height:46px;padding:11px 17px;border-radius:14px;
+  background:#4b7657;box-shadow:0 3px 9px #3f684e20;
+  font-size:14px;letter-spacing:.2px
+}
+.app-shell .btn:hover{background:#3c6348}
+.app-shell .btn.secondary{background:#edf5eb;color:#426b4e;border:1px solid #dce9d9;box-shadow:none}
+.app-shell .btn.gold{background:#b88b48}
+.app-shell .actions{gap:9px;margin-top:18px}
+.app-shell .metric{
+  background:linear-gradient(145deg,#f4f8f1,#edf5eb);border:1px solid #e2ecdf;
+  border-radius:16px;padding:15px
+}
+.app-shell .metric strong{font-size:24px;color:#456f51}
+.app-shell .pill{background:#eaf3e7;color:#456d4e;padding:5px 11px}
+.app-shell .recipe{
+  border:1px solid #e4ebe1;border-radius:17px;background:#fff;
+  padding:17px;box-shadow:0 3px 12px #365a3e08
+}
+.app-shell .recipe h3{font-size:17px}
+.app-shell .recipe p,.app-shell .recipe ul{font-size:14px;line-height:1.75}
+.app-shell .alert{
+  border:1px solid #f0dfbd;border-radius:14px;padding:13px 14px;
+  font-size:13px;line-height:1.75
+}
+.app-shell .alert.danger{border-color:#f0d4ce}
+.app-shell .source-note,.app-shell .page-sources{
+  border-radius:13px;font-size:13px;line-height:1.75
+}
+.app-shell .page-sources{background:#f6f9f4;border-color:#e2eae0;padding:16px}
+.app-shell .page-sources h3{font-size:15px}
+.app-shell .page-sources p,.app-shell .page-sources li{font-size:13px;line-height:1.8}
+.app-shell .shopping-guide{background:#fff9ed;border-color:#eee3ca;border-radius:15px}
+.app-shell .report{border-radius:16px;background:#fbfdf9;padding:18px}
+.app-shell .report p,.app-shell .report li{font-size:14px;line-height:1.8}
+.app-shell .med-row{border-radius:14px;background:#f8faf6;border-color:#e3ebe0;padding:12px}
+.app-shell .med-row input{min-height:44px;border-radius:11px;font-size:14px}
+.app-shell .small-btn{min-height:42px;border-radius:11px}
+.app-shell .tabs{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+  background:#fffefa;border-top:1px solid #e5ebe2;
+  box-shadow:0 -5px 20px #314d3615
+}
+.app-shell .tab{
+  min-height:47px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;border:1px solid #e5ece2;background:#f8faf6;color:#617267;
+  border-radius:13px;font-size:11px;font-weight:700;line-height:1.25;padding:5px 2px
+}
+.app-shell .tab:before{font-size:15px;line-height:1.1}
+.app-shell .tab[data-tab="profile"]:before{content:"👤"}
+.app-shell .tab[data-tab="assessment"]:before{content:"🌿"}
+.app-shell .tab[data-tab="checkup"]:before{content:"🩺"}
+.app-shell .tab[data-tab="recommendations"]:before{content:"🥣"}
+.app-shell .tab[data-tab="report"]:before{content:"📋"}
+.app-shell .tab[data-tab="sources"]:before{content:"📚"}
+.app-shell .tab.active{
+  background:#eaf3e7;color:#3f684a;border:1.5px solid #b9d0b5;
+  box-shadow:inset 0 0 0 1px #ffffff
+}
+.app-shell footer{font-size:12px}
+.cover-screen{
+  background:radial-gradient(circle at 50% 25%,#a9c9a3 0,#6e9a76 42%,#416d54 100%)
+}
+.cover-content{
+  border:1px solid #ffffff65;border-radius:32px;background:#ffffff20;
+  box-shadow:0 24px 70px #274a3150
+}
+.cover-content h1{letter-spacing:5px}
+.cover-start{min-height:50px;border:0;background:#fff8e9;color:#426b4e;font-size:15px}
+.cover-start:hover{background:#fff}
+@media(max-width:480px){
+  .app-shell .wrap{padding-left:13px;padding-right:13px;padding-bottom:158px}
+  .app-shell .panel{padding:17px;border-radius:18px}
+  .app-shell .grid{gap:11px}
+  .app-shell .tab{font-size:11px;min-height:48px}
+  .app-shell .tabs{gap:6px;padding-left:8px;padding-right:8px}
+}
+@media(min-width:481px){
+  .app-shell .tab{flex-direction:row;gap:5px;font-size:12px;padding:10px}
+  .app-shell .tab:before{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .app-shell .btn,.app-shell .tab,.app-shell .check{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+  .app-shell .btn:active,.app-shell .tab:active{transform:scale(.98)}
+}
+
+</style>
+
+<style>
+/* v9：藥袋辨識候選區與精簡資料來源 */
+.drug-candidates{margin:12px 0;padding:12px;border:1px solid #dce8dc;border-radius:16px;background:#f7faf5}
+.candidate-title{font-weight:700;color:#365b45;margin-bottom:8px}
+.candidate-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e4ece2}
+.candidate-row:last-of-type{border-bottom:0}
+.candidate-row span{flex:1;min-width:150px;font-weight:600;overflow-wrap:anywhere}
+.candidate-row .small-btn{white-space:nowrap}
+.source-details{border:1px solid #e3e9df;border-radius:13px;background:#fafbf8;padding:10px 13px;margin-top:12px}
+.source-details summary{cursor:pointer;list-style:none;font-weight:650;color:#52715a;font-size:.92rem}
+.source-details summary::-webkit-details-marker{display:none}
+.source-details summary:after{content:'＋';float:right;color:#78917c}
+.source-details[open] summary:after{content:'－'}
+.source-details-content{padding-top:10px;font-size:.82rem;line-height:1.6;color:#68766b}
+.source-details-content ol{padding-left:1.35rem;margin:6px 0}
+.source-details-content li{margin:6px 0}
+.source-details-content a{color:#527d62;text-decoration:underline}
+.page-sources{margin-top:12px;padding-top:0;border-top:0}
+@media(max-width:520px){.candidate-row{align-items:flex-start}.candidate-row span{flex-basis:100%}.candidate-row .small-btn{flex:1}}
+</style>
+
+</head>
+<body>
+<section id="coverScreen" class="cover-screen">
+  <div class="cover-glow"></div>
+  <div class="cover-leaf cover-leaf-a">✧</div>
+  <div class="cover-leaf cover-leaf-b">❧</div>
+  <div class="cover-content">
+    <div class="cover-mark">🌿</div>
+    <div class="cover-en">HERBAL WELLNESS</div>
+    <h1>本草養生</h1>
+    <div class="cover-line"></div>
+    <p class="cover-subtitle">從認識自己開始，找到適合日常的養生方式</p>
+    <p class="cover-caption">體質傾向・健康資料・藥膳安全提醒</p>
+    <button class="cover-start" type="button" onclick="startApp()">開始使用 <span>→</span></button>
+    <div class="cover-foot">HEALTHY LIVING · MINDFUL CARE</div>
+  </div>
+</section>
+<div id="appDevice" class="phone-device hidden">
+<div class="phone-island"></div>
+<div class="app-shell">
+<header><div class="hero"><div><div class="brand">HERBAL WELLNESS · INTEGRATIVE CARE</div><h1>本草養生</h1><p>健康資料 × 體質傾向 × 藥膳安全小幫手</p></div><div class="herbmark">🌿</div></div></header>
+<div class="wrap">
+<div class="notice">⚕️ <b>使用提醒：</b>本系統為課程／專題展示用的健康教育 APP 原型，不提供診斷或處方。中藥與西藥可能產生交互作用；系統只能提示少數已知案例，不能排除所有風險。請勿自行停藥、換藥或依系統結果自行併用藥材，務必由醫師／藥師確認。</div>
+
+
+<section id="profile" class="panel">
+<h2>個人基本資料</h2><p class="sub">建立個人資料，作為後續評估與報告的基本資訊。</p>
+<div class="grid">
+<div class="field"><label>姓名／代稱</label><input id="name" placeholder="例如：王小明"></div>
+<div class="field"><label>年齡</label><input id="age" type="number" min="1" max="120" placeholder="例如：25"></div>
+<div class="field"><label>生理性別</label><select id="sex"><option value="">請選擇</option><option>女性</option><option>男性</option><option>其他／不提供</option></select></div>
+<div class="field"><label>身高（cm）</label><input id="height" type="number" min="50" max="250" placeholder="例如：165"></div>
+<div class="field"><label>體重（kg）</label><input id="weight" type="number" min="10" max="300" placeholder="例如：58"></div>
+<div class="field"><label>每日飲水量</label><select id="water"><option value="">請選擇</option><option>少於 1000 mL</option><option>1000–1500 mL</option><option>1500–2000 mL</option><option>超過 2000 mL</option></select></div>
+</div>
+<div class="section-title">生活習慣</div><div class="grid">
+<div class="field"><label>運動頻率</label><select id="exercise"><option value="">請選擇</option><option>很少運動</option><option>每週 1–2 次</option><option>每週 3–5 次</option><option>幾乎每天</option></select></div>
+<div class="field"><label>睡眠時間</label><select id="sleep"><option value="">請選擇</option><option>少於 5 小時</option><option>5–6 小時</option><option>6–8 小時</option><option>超過 8 小時</option></select></div>
+<div class="field"><label>飲食習慣</label><select id="diet"><option value="">請選擇</option><option>均衡飲食</option><option>外食居多</option><option>偏好油炸／重口味</option><option>偏好甜食</option><option>素食</option></select></div>
+</div>
+<div class="section-title">健康狀況（可複選）</div><div class="checks" id="conditions">
+<label class="check"><input type="checkbox" value="高血壓">高血壓</label><label class="check"><input type="checkbox" value="糖尿病">糖尿病</label><label class="check"><input type="checkbox" value="腎臟疾病">腎臟疾病</label><label class="check"><input type="checkbox" value="肝臟疾病">肝臟疾病</label><label class="check"><input type="checkbox" value="心血管疾病">心血管疾病</label><label class="check"><input type="checkbox" value="胃腸疾病">胃腸疾病</label><label class="check"><input type="checkbox" value="懷孕／哺乳">懷孕／哺乳</label><label class="check"><input type="checkbox" value="無已知慢性病">無已知慢性病</label>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label>食物過敏／不耐</label><input id="allergy" placeholder="例如：花生、黃豆；無則填無"></div>
+<div class="field"><label>目前用藥／保健品摘要（選填）</label><input id="meds" placeholder="可先填藥名／成分；詳細資料請在下方新增"></div>
+<div class="field"><label>其他補充</label><input id="other" placeholder="可填寫其他健康注意事項"></div>
+</div>
+<div class="section-title">目前正在使用的藥物／保健品</div>
+<div class="source-note">可以直接輸入中文藥名，也可以輸入英文學名或有效成分；系統會比對少數已收錄的中英文名稱與常見別名。請盡量填藥品名稱或有效成分，並記錄劑量與頻率。包含處方藥、成藥、中藥、草藥茶、保健食品及外用藥；不確定成分可帶產品包裝給藥師確認。</div>
+<div id="medList"></div>
+<div class="actions"><button type="button" class="btn secondary" onclick="addMedRow()">＋ 新增一項用藥</button></div>
+
+<div class="section-title">📷 藥袋拍照辨識（新增功能）</div>
+<div class="source-note">請拍攝藥袋或藥盒上「藥品名稱／成分」清楚的部分。系統會先讀取繁體中文與英文，再比對 TFDA 官方藥品許可證公開資料，列出可能品項供你核對。首次使用需連線載入辨識程式與繁體中文語言資料；照片在瀏覽器內處理。拍照前請遮住姓名、病歷號及身分證字號。</div>
+<div class="field">
+  <label for="medPhoto">拍照或選擇藥袋照片</label>
+  <input id="medPhoto" type="file" accept="image/*" capture="environment">
+</div>
+<div id="medPhotoPreview" class="source-note" style="display:none;margin-top:10px">
+  <img id="medPhotoImg" alt="藥袋照片預覽" style="display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin:8px auto">
+</div>
+<div class="actions">
+  <button type="button" class="btn secondary" id="ocrButton" onclick="recognizeMedPhoto()">開始辨識照片文字</button>
+  <span id="ocrStatus" class="source-note" aria-live="polite"></span>
+</div>
+<div class="field" style="margin-top:12px">
+  <label for="ocrText">照片文字辨識結果（請核對，可自行修改）</label>
+  <textarea id="ocrText" rows="6" placeholder="辨識完成後，藥袋文字會出現在這裡。請確認藥名、成分、劑量與用法是否正確。"></textarea>
+</div>
+<div class="actions">
+  <button type="button" class="btn secondary" onclick="findDrugCandidates()">整理藥名候選</button>
+</div>
+<div id="drugCandidateArea" class="drug-candidates" aria-live="polite"></div>
+<div class="actions">
+  <button type="button" class="btn secondary" onclick="applyOcrText()">將核對後的文字加入用藥摘要</button>
+</div>
+<div class="alert">辨識限制：這個功能是「藥袋文字辨識＋官方資料核對」，不是只靠照片就能百分之百判定藥品。若照片是沒有包裝的單顆藥錠，不能只憑顏色或形狀確認身分；請查看藥錠刻印、原包裝或詢問藥師。OCR 可能讀錯藥名與劑量，請勿直接依辨識結果服藥。</div>
+<div class="page-sources">
+<h3>本頁資料來源（個人基本資料）</h3>
+<ol>
+<li><span class="qref">姓名／代稱、年齡、生理性別、身高、體重：</span>本專題基本資料欄位；身高與體重亦用於計算成人 BMI，體位切點依國民健康署成人健康體位標準。<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&amp;pid=9737" target="_blank" rel="noopener">查看國民健康署資料</a></li>
+<li><span class="qref">每日飲水量、運動頻率、睡眠時間、飲食習慣：</span>本專題生活型態自評欄位，供健康教育整理使用；不是疾病診斷工具。成人健康生活與預防保健項目可參考國民健康署成人預防保健服務。<a href="https://www.hpa.gov.tw/189/s" target="_blank" rel="noopener">查看成人預防保健服務</a></li>
+<li><span class="qref">健康狀況（慢性病史）、食物過敏／不耐：</span>本專題健康資料蒐集欄位；國民健康署成人預防保健內容包含疾病史、服藥史及健康行為等基本資料。<a href="https://www.hpa.gov.tw/189/s" target="_blank" rel="noopener">查看成人預防保健服務</a></li>
+<li><span class="qref">目前用藥／保健品、中藥材或藥膳：</span>用於提醒使用者完整記錄併用產品，並非完整交互作用資料庫；草本產品與藥物交互作用可參考美國 NCCIH。<a href="https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions" target="_blank" rel="noopener">查看 NCCIH 資料</a></li>
+</ol>
+</div>
+
+
+<div class="section-title">想吃／正在使用的中藥材或藥膳</div><div class="field"><label>中藥材、藥膳或草本產品名稱</label><textarea id="herbs" rows="2" placeholder="例如：丹參、當歸、人參、四物湯"></textarea></div>
+<div class="source-note">此欄位只用來進行有限度的安全提醒，不代表已完成完整交互作用檢查。</div>
+<div class="actions"><button class="btn" onclick="go('assessment')">下一步：體質評估 →</button></div>
+</section>
+
+<section id="assessment" class="panel hidden">
+<h2>中醫體質傾向問卷</h2><p class="sub">請依照最近一段時間的日常狀況作答。0 分代表沒有／很少，3 分代表經常／明顯。</p><div class="source-note">題目為本專題自行編寫的健康教育提問，並非經驗證的標準化體質量表；分數只用於展示互動流程，不可作為研究量表或臨床診斷。</div>
+<div id="questions"></div>
+<div class="alert">此問卷為簡化的教育展示題目，並非經驗證的中醫體質量表。結果僅呈現症狀傾向，不可用來自行診斷或決定服用中藥。</div>
+
+<div class="page-sources">
+<h3>本頁資料來源（中醫體質傾向問卷）</h3>
+<p>以下題目均為本專題自行編寫的健康教育提問，並非直接摘錄自標準量表，也沒有經過信效度驗證。為了讓來源對應清楚，逐題列出；每題的症狀描述僅作為體質概念的討論方向，不能單獨用來判定體質或診斷疾病。</p>
+<ol>
+<li><span class="qref">第 1 題：</span>容易疲倦、精神不濟嗎？— 本專題自編；題意屬氣虛傾向的教育性描述。</li>
+<li><span class="qref">第 2 題：</span>稍微活動就容易氣喘或出汗嗎？— 本專題自編；題意屬氣虛傾向的教育性描述。</li>
+<li><span class="qref">第 3 題：</span>說話聲音較小、容易懶得說話嗎？— 本專題自編；題意屬氣虛傾向的教育性描述。</li>
+<li><span class="qref">第 4 題：</span>手腳容易冰冷嗎？— 本專題自編；題意屬陽虛傾向的教育性描述。</li>
+<li><span class="qref">第 5 題：</span>比別人怕冷、喜歡溫熱飲食嗎？— 本專題自編；題意屬陽虛傾向的教育性描述。</li>
+<li><span class="qref">第 6 題：</span>容易在清晨腹瀉或排便偏稀嗎？— 本專題自編；題意屬陽虛傾向的教育性描述。</li>
+<li><span class="qref">第 7 題：</span>容易口乾舌燥或覺得喉嚨乾嗎？— 本專題自編；題意屬陰虛傾向的教育性描述。</li>
+<li><span class="qref">第 8 題：</span>晚上容易有燥熱感或睡覺出汗嗎？— 本專題自編；題意屬陰虛傾向的教育性描述。</li>
+<li><span class="qref">第 9 題：</span>容易心煩、睡眠不安穩嗎？— 本專題自編；題意屬陰虛傾向的教育性描述。</li>
+<li><span class="qref">第 10 題：</span>身體容易有沉重、困倦的感覺嗎？— 本專題自編；題意屬痰濕傾向的教育性描述。</li>
+<li><span class="qref">第 11 題：</span>容易覺得胸悶、痰多或口中黏膩嗎？— 本專題自編；題意屬痰濕傾向的教育性描述。</li>
+<li><span class="qref">第 12 題：</span>平時容易水腫或身體浮腫嗎？— 本專題自編；題意屬痰濕傾向的教育性描述。</li>
+<li><span class="qref">第 13 題：</span>容易口苦、口氣較重嗎？— 本專題自編；題意屬濕熱傾向的教育性描述。</li>
+<li><span class="qref">第 14 題：</span>容易出油、長痘痘或皮膚感到黏膩嗎？— 本專題自編；題意屬濕熱傾向的教育性描述。</li>
+<li><span class="qref">第 15 題：</span>排便容易黏滯、不清爽嗎？— 本專題自編；題意屬濕熱傾向的教育性描述。</li>
+<li><span class="qref">第 16 題：</span>身體某些部位容易固定疼痛嗎？— 本專題自編；題意屬血瘀傾向的教育性描述。</li>
+<li><span class="qref">第 17 題：</span>容易有不明原因的瘀青嗎？— 本專題自編；題意屬血瘀傾向的教育性描述。</li>
+<li><span class="qref">第 18 題：</span>手腳末端容易麻木或循環不佳的感覺嗎？— 本專題自編；題意屬血瘀傾向的教育性描述。</li>
+<li><span class="qref">第 19 題：</span>容易因壓力感到胸悶或嘆氣嗎？— 本專題自編；題意屬氣鬱傾向的教育性描述。</li>
+<li><span class="qref">第 20 題：</span>情緒容易低落、緊繃或煩躁嗎？— 本專題自編；題意屬氣鬱傾向的教育性描述。</li>
+<li><span class="qref">第 21 題：</span>常覺得腹脹或喉嚨有異物感嗎？— 本專題自編；題意屬氣鬱傾向的教育性描述。</li>
+<li><span class="qref">第 22 題：</span>平常精神、體力大致穩定嗎？— 本專題自編；作為平和傾向的反向／平衡性描述。</li>
+<li><span class="qref">第 23 題：</span>睡眠與食慾大致規律嗎？— 本專題自編；作為平和傾向的反向／平衡性描述。</li>
+<li><span class="qref">第 24 題：</span>日常較少出現明顯不舒服嗎？— 本專題自編；作為平和傾向的反向／平衡性描述。</li>
+</ol>
+<p><b>重要說明：</b>目前這 24 題的逐題來源均標示為「本專題自編」，不代表每個症狀都是某篇文獻的原句或經過臨床驗證。若要作為正式研究工具，需另行採用經驗證量表並取得適當授權。</p>
+</div>
+
+<div class="actions"><button class="btn secondary" onclick="go('profile')">← 上一步</button><button class="btn" onclick="go('checkup')">下一步：體檢資料 →</button></div>
+</section>
+
+<section id="checkup" class="panel hidden">
+<h2>健康檢查資料</h2><p class="sub">請依照近期正式檢查報告輸入數值及單位；不清楚的項目可以留白。</p><div class="source-note">BMI 採國民健康署成人體位切點；血糖／HbA1c 僅作為需要進一步確認的提示。血脂、肝腎功能請以檢驗室報告參考區間及醫師判讀為準。</div>
+<div class="grid">
+<div class="field"><label>收縮壓（mmHg）</label><input id="sbp" type="number" placeholder="例如：120"></div>
+<div class="field"><label>舒張壓（mmHg）</label><input id="dbp" type="number" placeholder="例如：80"></div>
+<div class="field"><label>空腹血糖（mg/dL）</label><input id="glucose" type="number" step="0.1" placeholder="依檢查報告輸入"></div>
+<div class="field"><label>糖化血色素 HbA1c（%）</label><input id="a1c" type="number" step="0.1" placeholder="例如：5.5"></div>
+<div class="field"><label>總膽固醇 TC（mg/dL）</label><input id="tc" type="number" placeholder="依檢查報告輸入"></div>
+<div class="field"><label>低密度脂蛋白 LDL（mg/dL）</label><input id="ldl" type="number" placeholder="依檢查報告輸入"></div>
+<div class="field"><label>高密度脂蛋白 HDL（mg/dL）</label><input id="hdl" type="number" placeholder="依檢查報告輸入"></div>
+<div class="field"><label>三酸甘油脂 TG（mg/dL）</label><input id="tg" type="number" placeholder="依檢查報告輸入"></div>
+<div class="field"><label>AST／GOT（U/L）</label><input id="ast" type="number" placeholder="依檢查報告輸入"></div>
+<div class="field"><label>ALT／GPT（U/L）</label><input id="alt" type="number" placeholder="依檢查報告輸入"></div>
+<div class="field"><label>肌酸酐 Creatinine（mg/dL）</label><input id="creatinine" type="number" step="0.01" placeholder="依檢查報告輸入"></div>
+<div class="field"><label>eGFR（mL/min/1.73m²）</label><input id="egfr" type="number" step="0.1" placeholder="依檢查報告輸入"></div>
+</div>
+<div class="field" style="margin-top:14px"><label>檢查日期／其他報告備註</label><textarea id="labnote" rows="2" placeholder="例如：2026/11 健檢；可補充檢驗報告上的參考區間"></textarea></div>
+<div class="alert">不同實驗室的參考區間可能不同，且需考慮年齡、性別、病史及用藥。系統不會以單一數值判定疾病；若數值異常，請以正式報告及醫療人員判讀為準。</div>
+
+<div class="page-sources">
+<h3>本頁資料來源（健康檢查資料）</h3>
+<ol>
+<li><span class="qref">身高、體重與 BMI（由前頁身高／體重計算）：</span>國民健康署成人健康體位標準，提供 BMI 計算方式與成人體位切點。<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&amp;pid=9737" target="_blank" rel="noopener">查看原始資料</a></li>
+<li><span class="qref">第 1–2 項：收縮壓、舒張壓：</span>國民健康署血壓量測衛教及 2022 台灣高血壓指引；單次輸入值僅作紀錄與提醒，不能單獨診斷高血壓。<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4705&amp;pid=16550&amp;sid=17511" target="_blank" rel="noopener">查看國民健康署資料</a></li>
+<li><span class="qref">第 3–4 項：空腹血糖、HbA1c：</span>國民健康署糖尿病診斷標準；診斷須由醫療人員依規範確認，部分項目需重複檢驗。<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=359" target="_blank" rel="noopener">查看原始資料</a></li>
+<li><span class="qref">第 5–8 項：總膽固醇、LDL、HDL、三酸甘油脂：</span>國民健康署成人預防保健服務列出的血脂檢查項目；判讀仍須依個人風險與醫療指引。<a href="https://www.hpa.gov.tw/189/s" target="_blank" rel="noopener">查看成人預防保健服務</a></li>
+<li><span class="qref">第 9–12 項：AST／GOT、ALT／GPT、肌酸酐、eGFR：</span>國民健康署成人預防保健服務所列肝腎功能相關檢查項目；參考區間依檢驗室及個人狀況而異。<a href="https://www.hpa.gov.tw/189/s" target="_blank" rel="noopener">查看成人預防保健服務</a></li>
+<li><span class="qref">檢查日期／其他報告備註：</span>本專題自行設計的補充欄位，方便註記報告日期與檢驗室參考區間。</li>
+</ol>
+</div>
+
+<div class="actions"><button class="btn secondary" onclick="go('assessment')">← 上一步</button><button class="btn" onclick="analyze()">產生綜合評估 →</button></div>
+</section>
+
+<section id="recommendations" class="panel hidden">
+<h2>綜合評估與藥膳推薦</h2><p class="sub">以下為依問卷與輸入資料產生的教育性整理，不構成診斷或治療建議。</p>
+<div id="analysisOutput"></div>
+<div class="section-title">日常食療靈感</div><div id="recipes" class="recipe-grid"></div>
+
+<div class="shopping-guide" id="shoppingGuide">
+<h3>推薦食材哪裡買得到？</h3>
+<p style="font-size:13px">以下依本頁食譜使用的一般食材整理常見購買管道；實際品項與價格依門市庫存為準。請優先選擇有完整標示、來源清楚及保存良好的食品。</p>
+<ul>
+<li><b>南瓜、小米、燕麥、紅蘿蔔與一般蔬菜：</b>傳統市場、超市、量販店或生鮮電商。</li>
+<li><b>豆腐、香菇、青菜、雞肉：</b>超市、傳統市場、量販店；雞肉建議選擇冷藏冷凍設備完善的店家。</li>
+<li><b>黑芝麻粉、無糖燕麥、無糖豆漿／牛奶：</b>超市、量販店或食品電商；購買時查看成分表，優先選無額外加糖產品。</li>
+<li><b>山藥：</b>傳統市場、超市或生鮮電商；選擇外觀完整、無腐敗或發霉的產品。</li>
+</ul>
+<p style="font-size:12px;color:#718076">本區列的是一般食材購買通路，不代表特定商家已確認有貨；也不推薦自行購買中藥材取代藥物或作為治療用途。</p>
+</div>
+
+<div id="safetyOutput"></div><div class="section-title">中西藥交互作用初步檢視</div><div id="interactionOutput" class="report"><p>完成資料後，系統會依少數有來源的案例顯示提醒。沒有跳出提醒不等於沒有交互作用。</p></div>
+
+<div class="page-sources">
+<h3>本頁資料來源（食材推薦與安全提醒）</h3>
+<ol>
+<li><span class="qref">日常食療食譜與食材搭配：</span>本專題依一般食物製作的示例食譜，不是中藥處方，也不宣稱治療疾病；健康飲食原則可參考國民健康署成人預防保健與健康飲食資訊。<a href="https://www.hpa.gov.tw/189/s" target="_blank" rel="noopener">查看國民健康署資料</a></li>
+<li><span class="qref">食物過敏、慢性病與特殊飲食提醒：</span>依使用者自行填寫資料提供一般性注意事項；個別份量及限制需由醫師或營養師評估。</li>
+<li><span class="qref">中西藥交互作用初步檢視：</span>本系統僅比對少數示範案例，參考臺大醫院藥劑部及衛福部相關資料；未命中不代表安全。<a href="https://www.ntuh.gov.tw/phr/Faq.action?agroup=a&amp;fid=1904&amp;q_type=A02" target="_blank" rel="noopener">查看臺大醫院藥劑部資料</a></li>
+</ol>
+</div>
+
+<div class="actions"><button class="btn secondary" onclick="go('checkup')">← 修改資料</button><button class="btn" onclick="buildReport();go('report')">查看個人健康報告 →</button></div>
+</section>
+
+<section id="report" class="panel hidden">
+<h2>個人健康評估報告</h2><p class="sub">可列印或另存為 PDF，方便課堂展示與個人留存。</p>
+<div id="reportContent" class="report"><p>請先完成資料填寫並產生綜合評估。</p></div>
+<div class="actions no-print"><button class="btn secondary" onclick="go('recommendations')">← 返回推薦</button><button class="btn gold" onclick="window.print()">列印／另存 PDF</button><button class="btn secondary" onclick="resetAll()">重新填寫</button></div>
+</section>
+
+<section id="sources" class="panel hidden"><h2>資料來源與使用依據</h2><p class="source-note">藥品外觀與許可證查詢採用衛生福利部食品藥物管理署公開資料；資料集每週更新。<a href="https://data.gov.tw/dataset/9120" target="_blank" rel="noopener">TFDA 藥品外觀資料集</a> · <a href="https://www.fda.gov.tw/MLMS/H0001.aspx" target="_blank" rel="noopener">藥品許可證查詢</a></p>
+<p class="sub">各填寫頁面底部已另列出對應題目／欄位的資料來源；本頁保留主要參考資料總表，使用時請以原始網站最新版本為準。</p><ol class="refs">
+<li><b>成人 BMI 與體位標準：</b>衛生福利部國民健康署，成人健康體位標準。<br><a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&pid=9737" target="_blank" rel="noopener">查看原始資料</a></li>
+<li><b>血壓判讀：</b>台灣高血壓學會，2022 台灣高血壓治療指引；本系統 ≥130/80 mmHg 僅作為重新量測與諮詢提醒，不作診斷。<br><a href="https://www.ths.org.tw/guidelines/" target="_blank" rel="noopener">查看臨床指引</a></li><li><b>糖尿病診斷標準：</b>衛生福利部國民健康署，HbA1c、空腹血糖等診斷標準。<br><a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=359" target="_blank" rel="noopener">查看原始資料</a></li>
+<li><b>中西藥併用安全：</b>衛生福利部，中西藥併用諮詢資料庫介紹。<br><a href="https://www.mohw.gov.tw/cp-2704-43040-1.html" target="_blank" rel="noopener">查看原始資料</a></li>
+<li><b>交互作用案例：</b>臺大醫院藥劑部，當歸、丹參與 warfarin 可能增加出血風險；人參與利尿劑併用須留意。<br><a href="https://www.ntuh.gov.tw/phr/Faq.action?agroup=a&fid=1904&q_type=A02" target="_blank" rel="noopener">查看原始資料</a></li>
+<li><b>中藥服用方式：</b>衛生福利部，中藥服用方式與禁忌。<br><a href="https://www.mohw.gov.tw/dl-59425-b53579f6-af0c-4133-a3d7-1604e3dab38b.html" target="_blank" rel="noopener">查看原始資料</a></li>
+<li><b>草本產品與藥物交互作用：</b>美國 NCCIH，Herb-Drug Interactions（2024）。<br><a href="https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions" target="_blank" rel="noopener">查看原始資料</a></li>
+<li><b>體質問卷：</b>本專題自編題目，未採用已驗證量表；分數僅供互動流程展示，不能作為研究量表或臨床判斷。</li>
+</ol><div class="alert danger">交互作用檢查只包含少數示範案例，未連線或完整比對官方資料庫。沒有警示不代表安全；請勿依本系統自行停藥、改藥或開始服用藥材。</div></section>
+<nav class="tabs no-print">
+<button class="tab active" data-tab="profile">① 個人資料</button><button class="tab" data-tab="assessment">② 體質評估</button><button class="tab" data-tab="checkup">③ 體檢資料</button><button class="tab" data-tab="recommendations">④ 綜合推薦</button><button class="tab" data-tab="report">⑤ 健康報告</button><button class="tab" data-tab="sources">⑥ 資料來源</button>
+</nav>
+<footer>本草養生 Herbal Wellness · 教育展示原型 · 非醫療診斷工具</footer>
+</div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js">
+
+</script>
+<script>
+let medPhotoObjectUrl = null;
+document.getElementById('medPhoto').addEventListener('change', function(){
+  const file = this.files && this.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')) { document.getElementById('ocrStatus').textContent='請選擇圖片檔案。'; return; }
+  if(medPhotoObjectUrl) URL.revokeObjectURL(medPhotoObjectUrl);
+  medPhotoObjectUrl = URL.createObjectURL(file);
+  document.getElementById('medPhotoImg').src = medPhotoObjectUrl;
+  document.getElementById('medPhotoPreview').style.display = 'block';
+  document.getElementById('ocrStatus').textContent='照片已載入，請確認清晰、文字完整且已遮住個人資料。';
+});
+function makeOcrCanvas(file){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const scale=Math.min(3,Math.max(1.6,1800/Math.max(img.width,img.height)));
+      const c=document.createElement('canvas'); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+      const ctx=c.getContext('2d',{willReadFrequently:true});
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0,c.width,c.height);
+      const im=ctx.getImageData(0,0,c.width,c.height), d=im.data;
+      for(let i=0;i<d.length;i+=4){
+        const gray=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+        const contrast=Math.max(0,Math.min(255,(gray-128)*1.35+128));
+        d[i]=d[i+1]=d[i+2]=contrast;
+      }
+      ctx.putImageData(im,0,0); URL.revokeObjectURL(url); resolve(c);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('image load failed'));};
+    img.src=url;
+  });
+}
+async function recognizeMedPhoto(){
+  const file=document.getElementById('medPhoto').files?.[0];
+  const status=document.getElementById('ocrStatus'),button=document.getElementById('ocrButton');
+  if(!file){status.textContent='請先拍照或選擇一張藥袋／藥盒照片。';return;}
+  if(!window.Tesseract){status.textContent='辨識程式尚未載入，請確認網路連線後重新整理頁面。';return;}
+  button.disabled=true;status.textContent='正在載入繁體中文與英文辨識模型……';
+  let worker;
+  try{
+    const processed=await makeOcrCanvas(file);
+    worker=await Tesseract.createWorker('chi_tra+eng',1,{
+      logger:m=>{if(m.status)status.textContent='辨識中：'+m.status+(m.progress?'（'+Math.round(m.progress*100)+'%）':'');}
+    });
+    await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
+    const result=await worker.recognize(processed);
+    const text=(result.data?.text||'').trim();
+    document.getElementById('ocrText').value=text;
+    if(text){status.textContent='文字辨識完成。下一步請查詢官方藥品資料，再逐筆核對。';await findDrugCandidates();}
+    else status.textContent='沒有辨識到清楚文字。請讓藥名區域占照片較大比例、避免反光並重新拍攝。';
+  }catch(err){console.error(err);status.textContent='辨識失敗：請確認網路可載入 OCR 語言資料，或改用手動輸入藥名。';}
+  finally{if(worker){try{await worker.terminate();}catch(e){}}button.disabled=false;}
+}
+
+// TFDA 官方「全部藥品許可證」公開 JSON；首次查詢需下載資料，瀏覽器內暫存，不上傳藥袋照片。
+const TFDA_DRUG_DATA_URL='https://data.fda.gov.tw/data/opendata/export/36/json';
+const TFDA_LICENSE_SEARCH='https://www.fda.gov.tw/mlms/H0001.aspx';
+const TFDA_DATASET_PAGE='https://data.gov.tw/dataset/9122';
+const TFDA_INGREDIENT_DATA_URL='https://data.fda.gov.tw/data/opendata/export/43/json';
+const TFDA_INGREDIENT_PAGE='https://data.gov.tw/dataset/9121';
+let tfdaDrugCache=null,tfdaDrugLoading=null,tfdaIngredientCache=null,recognizedCandidates=[];
+const normDrug=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/[\s\u3000、，,。；;：:／/（）()【】\[\]「」“”"'’_-]/g,'');
+function pickDrugField(obj,keys){
+ const key=Object.keys(obj||{}).find(k=>keys.some(x=>normDrug(k)===normDrug(x)));
+ return key?String(obj[key]??'').trim():'';
+}
+function extractDrugCandidates(raw){
+ const lines=raw.split(/[\n\r]+/).map(x=>x.replace(/[•·●▪]/g,' ').replace(/\s+/g,' ').trim()).filter(x=>x.length>=2);
+ const reject=/(姓名|病歷|身分證|生日|地址|電話|科別|診間|醫師|日期|用法|用量|每日|飯前|飯後|睡前|一天|早上|中午|晚上|藥袋|處方|總量|領藥|健保卡)/;
+ const picked=lines.filter(x=>!reject.test(x)&&/[\u4e00-\u9fffA-Za-z]/.test(x));
+ return [...new Set(picked)].slice(0,14);
+}
+async function loadTfdaDrugData(){
+ if(tfdaDrugCache)return tfdaDrugCache;
+ if(tfdaDrugLoading)return tfdaDrugLoading;
+ tfdaDrugLoading=(async()=>{
+   const response=await fetch(TFDA_DRUG_DATA_URL,{cache:'no-store'});
+   if(!response.ok)throw new Error('TFDA 資料下載失敗（HTTP '+response.status+'）');
+   const data=await response.json();
+   if(!Array.isArray(data))throw new Error('官方資料格式非預期');
+   tfdaDrugCache=data;return data;
+ })();
+ try{return await tfdaDrugLoading;}finally{tfdaDrugLoading=null;}
+}
+async function loadTfdaIngredientData(){
+ if(tfdaIngredientCache)return tfdaIngredientCache;
+ const response=await fetch(TFDA_INGREDIENT_DATA_URL,{cache:'no-store'});
+ if(!response.ok)throw new Error('TFDA 成分資料下載失敗（HTTP '+response.status+'）');
+ const data=await response.json();if(!Array.isArray(data))throw new Error('官方成分資料格式非預期');
+ tfdaIngredientCache=data;return data;
+}
+function scoreDrugRecord(record,queries){
+ const zh=pickDrugField(record,['中文品名','中文名稱']);
+ const en=pickDrugField(record,['英文品名','英文名稱']);
+ const ingredient=pickDrugField(record,['主成分略述','主成分','成分']);
+ const permit=pickDrugField(record,['許可證字號','許可證字號(含括號)']);
+ const status=pickDrugField(record,['註銷狀態']);
+ const approvedDose=pickDrugField(record,['用法用量']);
+ const searchable=normDrug([zh,en,ingredient,permit].join(' '));
+ let score=0;
+ for(const q0 of queries){
+   const q=normDrug(q0);if(q.length<2)continue;
+   if(searchable.includes(q))score=Math.max(score,q.length>=5?100:75);
+   else {
+     const parts=q.match(/[\u4e00-\u9fff]{2,}|[a-z]{3,}|\d+\s*mg/gi)||[];
+     const hits=parts.filter(t=>searchable.includes(normDrug(t))).length;
+     if(parts.length&&hits)score=Math.max(score,Math.round(55*hits/parts.length));
+   }
+ }
+ return {score,zh,en,ingredient,permit,status,approvedDose,record,detailIngredients:''};
+}
+async function findDrugCandidates(){
+ const raw=document.getElementById('ocrText').value||'';
+ const area=document.getElementById('drugCandidateArea');area.innerHTML='';
+ const queries=extractDrugCandidates(raw);
+ if(!queries.length){area.textContent='目前沒有抓到可供比對的文字。請手動輸入藥名，或重新拍攝清楚的藥品名稱區域。';return;}
+ area.textContent='正在連線比對衛生福利部食品藥物管理署公開藥品許可證資料……';
+ try{
+   const data=await loadTfdaDrugData();
+   const detailData=await loadTfdaIngredientData().catch(err=>{console.warn('TFDA 詳細成分資料暫時無法載入',err);return [];});
+   const scored=data.map(r=>scoreDrugRecord(r,queries)).filter(x=>x.score>=45&& (x.zh||x.en||x.ingredient));
+   const unique=new Map();
+   scored.sort((a,b)=>b.score-a.score).forEach(x=>{const key=x.permit||x.zh+'|'+x.en;if(!unique.has(key))unique.set(key,x);});
+   recognizedCandidates=[...unique.values()].slice(0,15);
+   const byPermit=new Map();
+   detailData.forEach(row=>{const permit=pickDrugField(row,['許可證字號']);if(!permit)return;const name=pickDrugField(row,['成分名稱']);const amount=pickDrugField(row,['含量']);const unit=pickDrugField(row,['含量單位']);const desc=pickDrugField(row,['含量描述']);const item=[name,[amount,unit].filter(Boolean).join(' '),desc].filter(Boolean).join('｜');if(item){if(!byPermit.has(permit))byPermit.set(permit,[]);byPermit.get(permit).push(item);}});
+   recognizedCandidates.forEach(x=>{x.detailIngredients=(byPermit.get(x.permit)||[]).join('； ');});
+   renderDrugCandidates(queries);
+ }catch(err){
+   console.error(err);
+   area.innerHTML='';
+   const msg=document.createElement('p');msg.textContent='目前無法直接載入 TFDA 官方 JSON（可能是網路、跨網域或資料服務限制），因此這次沒有宣稱已完成官方比對。你仍可用下方官方查詢入口手動核對。';area.appendChild(msg);
+   const link=document.createElement('a');link.href=TFDA_LICENSE_SEARCH;link.target='_blank';link.rel='noopener';link.textContent='開啟食藥署藥品許可證查詢';area.appendChild(link);
+   const hint=document.createElement('p');hint.className='source-note';hint.textContent='辨識文字線索：'+queries.slice(0,8).join('、');area.appendChild(hint);
+ }
+}
+function renderDrugCandidates(queries){
+ const area=document.getElementById('drugCandidateArea');area.innerHTML='';
+ const heading=document.createElement('div');heading.className='source-note';
+ heading.textContent=recognizedCandidates.length?'以下結果來自 TFDA 官方公開藥品許可證資料，依照片文字作初步比對；相似度不等於確認藥品身分。請逐筆核對包裝及成分。':'官方資料中沒有找到足夠相符的品項。可用完整藥名或許可證字號至官方網站查詢。';area.appendChild(heading);
+ recognizedCandidates.forEach((x,i)=>{
+   const card=document.createElement('div');card.className='drug-card';
+   const title=document.createElement('h4');title.textContent=(x.zh||'未提供中文品名')+(x.en?' / '+x.en:'');card.appendChild(title);
+   const detail=document.createElement('p');detail.textContent='主成分略述：'+(x.ingredient||'官方資料未提供／此欄未對應');card.appendChild(detail);
+   const fullIngredients=document.createElement('p');fullIngredients.textContent='詳細成分／含量：'+(x.detailIngredients||'詳細處方成分資料未取得，請開啟官方資料核對');card.appendChild(fullIngredients);
+   const approvedDose=document.createElement('p');approvedDose.textContent='官方登錄用法用量：'+(x.approvedDose||'此筆資料未提供');card.appendChild(approvedDose);
+   const permit=document.createElement('p');permit.textContent='許可證字號：'+(x.permit||'未提供')+'　註銷狀態：'+(x.status||'資料未標示');card.appendChild(permit);
+   const score=document.createElement('p');score.className='drug-meta';score.textContent='文字比對分數：'+x.score+'（僅供排序，非辨識信心值）';card.appendChild(score);
+   const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.dataset.index=String(i);label.append(cb,document.createTextNode('我已核對藥袋／藥盒，確認這是我要加入的藥品'));card.appendChild(label);
+   area.appendChild(card);
+ });
+ const source=document.createElement('p');source.className='drug-meta';source.textContent='資料來源：衛生福利部食品藥物管理署「全部藥品許可證資料集」（每 7 日更新）。詳細成分、劑量及有效狀態請以官方最新紀錄與實際藥袋為準。';area.appendChild(source);
+ const dataLink=document.createElement('a');dataLink.href=TFDA_DATASET_PAGE;dataLink.target='_blank';dataLink.rel='noopener';dataLink.textContent='查看 TFDA 官方「全部藥品許可證資料集」';area.appendChild(dataLink);
+ const ingredientLink=document.createElement('a');ingredientLink.href=TFDA_INGREDIENT_PAGE;ingredientLink.target='_blank';ingredientLink.rel='noopener';ingredientLink.textContent='查看 TFDA 官方「藥品詳細處方成分資料集」';area.appendChild(ingredientLink);
+ const actions=document.createElement('div');actions.className='drug-actions';
+ const add=document.createElement('button');add.type='button';add.className='btn';add.textContent='加入已勾選並確認的藥品';add.addEventListener('click',addSelectedRecognizedMedicines);
+ const official=document.createElement('button');official.type='button';official.className='btn secondary';official.textContent='開啟 TFDA 官方查詢';official.addEventListener('click',()=>window.open(TFDA_LICENSE_SEARCH,'_blank','noopener'));
+ actions.append(add,official);area.appendChild(actions);
+}
+function addSelectedRecognizedMedicines(){
+ const selected=[...document.querySelectorAll('#drugCandidateArea input[type=checkbox]:checked')];
+ if(!selected.length){alert('請先勾選並確認至少一筆藥品，再加入用藥清單。');return;}
+ selected.forEach(cb=>{
+   const x=recognizedCandidates[Number(cb.dataset.index)];if(!x)return;
+   const rows=[...document.querySelectorAll('.med-row')];let target=rows.find(r=>!r.querySelector('.med-name').value.trim());
+   if(!target){addMedRow();target=document.querySelector('#medList .med-row:last-child');}
+   target.querySelector('.med-name').value=x.zh||x.en||x.ingredient;
+   target.querySelector('.med-dose').value='';target.querySelector('.med-freq').value='';
+   target.dataset.tfdaPermit=x.permit||'';target.dataset.tfdaIngredient=x.ingredient||'';
+ });
+ checkInteractions();
+ document.getElementById('medList').scrollIntoView({behavior:'smooth',block:'center'});
+ alert('已將你勾選確認的藥品加入用藥清單。請補上藥袋上的劑量與頻率，再執行下方交互作用初步檢視。');
+}
+function applyOcrText(){
+ const text=document.getElementById('ocrText').value.trim();
+ if(!text){alert('目前沒有辨識文字，請先拍照辨識或手動輸入。');return;}
+ const field=document.getElementById('meds');
+ field.value=field.value.trim()?field.value.trim()+'\n【藥袋辨識文字（待核對）】\n'+text:'【藥袋辨識文字（待核對）】\n'+text;
+ alert('已將辨識文字放入用藥摘要。這只是 OCR 文字紀錄，尚未確認藥品身分；請逐項比對官方資料並由藥師核對。');
+}
+function startApp(){
+ document.getElementById('coverScreen').classList.add('hidden');
+ document.getElementById('appDevice').classList.remove('hidden');
+ go('profile');
+}
+const qs=[
+["氣虛傾向","容易疲倦、精神不濟嗎？"],["氣虛傾向","稍微活動就容易氣喘或出汗嗎？"],["氣虛傾向","說話聲音較小、容易懶得說話嗎？"],
+["陽虛傾向","手腳容易冰冷嗎？"],["陽虛傾向","比別人怕冷、喜歡溫熱飲食嗎？"],["陽虛傾向","容易在清晨腹瀉或排便偏稀嗎？"],
+["陰虛傾向","容易口乾舌燥或覺得喉嚨乾嗎？"],["陰虛傾向","晚上容易有燥熱感或睡覺出汗嗎？"],["陰虛傾向","容易心煩、睡眠不安穩嗎？"],
+["痰濕傾向","身體容易有沉重、困倦的感覺嗎？"],["痰濕傾向","容易覺得胸悶、痰多或口中黏膩嗎？"],["痰濕傾向","平時容易水腫或身體浮腫嗎？"],
+["濕熱傾向","容易口苦、口氣較重嗎？"],["濕熱傾向","容易出油、長痘痘或皮膚感到黏膩嗎？"],["濕熱傾向","排便容易黏滯、不清爽嗎？"],
+["血瘀傾向","身體某些部位容易固定疼痛嗎？"],["血瘀傾向","容易有不明原因的瘀青嗎？"],["血瘀傾向","手腳末端容易麻木或循環不佳的感覺嗎？"],
+["氣鬱傾向","容易因壓力感到胸悶或嘆氣嗎？"],["氣鬱傾向","情緒容易低落、緊繃或煩躁嗎？"],["氣鬱傾向","常覺得腹脹或喉嚨有異物感嗎？"],
+["平和傾向","平常精神、體力大致穩定嗎？"],["平和傾向","睡眠與食慾大致規律嗎？"],["平和傾向","日常較少出現明顯不舒服嗎？"]
+];
+const qroot=document.getElementById('questions');
+qs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtitle">${i+1}. ${q[1]} <span class="pill">${q[0]}</span></div><div class="scale">${[0,1,2,3].map((n)=>`<label><input type="radio" name="q${i}" value="${n}" ${n===0?'checked':''}> ${['沒有','偶爾','有時','經常'][n]}</label>`).join('')}</div>`;qroot.appendChild(d)});
+const groups=['氣虛傾向','陽虛傾向','陰虛傾向','痰濕傾向','濕熱傾向','血瘀傾向','氣鬱傾向','平和傾向'];
+let state={scores:{},bmi:null,notes:[],recommendations:[],interactions:[]};
+
+function addMedRow(){
+ const r=document.createElement('div');r.className='med-row';
+ r.innerHTML=`<div class="field"><label>藥名／成分</label><input class="med-name" placeholder="可輸入中文或英文藥名，例如：華法林／可邁丁／warfarin、阿斯匹靈"></div><div class="field"><label>劑量</label><input class="med-dose" placeholder="例：5 mg"></div><div class="field"><label>頻率</label><input class="med-freq" placeholder="例：每日一次"></div><button type="button" class="small-btn" onclick="this.parentElement.remove()">移除</button>`;
+ document.getElementById('medList').appendChild(r);
+}
+function getMeds(){return [...document.querySelectorAll('.med-row')].map(r=>({name:r.querySelector('.med-name').value.trim(),dose:r.querySelector('.med-dose').value.trim(),freq:r.querySelector('.med-freq').value.trim()})).filter(x=>x.name);}
+function checkInteractions(){
+ const meds=getMeds(), m=(meds.map(x=>x.name).join(' ')+' '+val('meds')).toLowerCase(), h=val('herbs').toLowerCase(), a=[];
+ // 中英文藥名統一做基本文字整理；支援常見中文通用名／別名，不代表能辨識所有商品名。
+ const normalizeDrugText=s=>String(s||'').toLowerCase().replace(/[\\s\\u3000、，,。；;：:／/（）()【】\\[\\]「」“”"'’_-]/g,'');
+ const mn=normalizeDrugText(m), hn=normalizeDrugText(h);
+ const has=(s,arr)=>arr.some(t=>s.includes(normalizeDrugText(t)));
+ const warfarin=has(mn,['warfarin','可邁丁','華法林','華法令','華法令鈉']);
+ const aspirin=has(mn,['aspirin','阿斯匹靈','阿司匹林','乙醯水楊酸']);
+ const diuretic=has(mn,['利尿劑','利尿藥','furosemide','lasix','呋塞米','速尿','spironolactone','螺內酯','螺旋內酯','安體舒通']);
+ if(warfarin&&has(hn,['丹參','丹参','當歸','当归']))a.push(['高注意','你填寫了 warfarin（可邁丁／華法林）與丹參或當歸。臺大醫院資料指出，丹參、當歸等活血化瘀中藥與 warfarin 併用可能增加出血風險；請先讓醫師或藥師核對完整藥名與劑量，不要自行併用。']);
+ if(aspirin&&has(hn,['丹參','丹参']))a.push(['需確認','你填寫了 aspirin（阿斯匹靈）與丹參。健保署用藥安全資料列出丹參與 aspirin 併用可能加強抗凝血作用，請由醫師／藥師評估出血風險。']);
+ if(diuretic&&has(hn,['人參','人参','高麗蔘','高麗參','高丽参','西洋參','西洋参']))a.push(['需確認','你填寫了利尿劑與人參類。臺大醫院資料提及人參可能降低利尿劑效果；請由醫師或藥師依實際藥品與產品確認。']);
+ if(!a.length&&(meds.length||val('meds')||h))a.push(['未比對到示範案例','目前沒有比對到本系統內建的少數示範案例。這不代表安全，也不代表沒有交互作用；請將所有藥袋、保健品及藥膳成分交由藥師／醫師確認。']);
+ if(!a.length)a.push(['尚未填寫','尚未輸入用藥或預計使用的中藥材。']);
+ document.getElementById('interactionOutput').innerHTML=a.map(x=>`<div class="alert ${x[0]==='高注意'?'danger':''}"><b>${x[0]}：</b>${escapeHTML(x[1])}<br><small>依據：臺大醫院藥劑部；衛福部中西藥併用安全提醒</small></div>`).join('');
+ state.interactions=a;
+}
+
+function val(id){return document.getElementById(id).value.trim()}
+function num(id){let v=parseFloat(val(id));return Number.isFinite(v)?v:null}
+function selected(id){return [...document.querySelectorAll(`#${id} input:checked`)].map(x=>x.value)}
+function go(id){document.querySelectorAll('section.panel').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function getScores(){let s={};groups.forEach(g=>s[g]=0);qs.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`);if(v)s[q[0]]+=Number(v.value)});return s}
+function analyze(){
+ state.scores=getScores();let h=num('height'),w=num('weight');state.bmi=h&&w? w/((h/100)**2):null;
+ let ordered=Object.entries(state.scores).filter(x=>x[0]!=='平和傾向').sort((a,b)=>b[1]-a[1]);let top=ordered[0];let second=ordered[1];
+ let cond=selected('conditions');let labAlerts=[];
+ const check=(id,label,fn)=>{let v=num(id);if(v!==null&&fn(v))labAlerts.push(label+'：輸入值需與正式檢查報告及醫療人員確認');};
+ check('sbp','收縮壓',v=>v>=130);check('dbp','舒張壓',v=>v>=80);check('glucose','空腹血糖',v=>v>=126);check('a1c','HbA1c',v=>v>=6.5);
+ let html=`<div class="resultgrid"><div class="metric"><small>主要體質問卷傾向</small><strong>${top&&top[1]>0?top[0]:'尚無明顯傾向'}</strong><small>題目分數 ${top?top[1]:0}／9</small></div><div class="metric"><small>次要問卷傾向</small><strong>${second&&second[1]>0?second[0]:'未顯示'}</strong><small>題目分數 ${second?second[1]:0}／9</small></div><div class="metric"><small>BMI（身體質量指數）</small><strong>${state.bmi?state.bmi.toFixed(1):'未提供'}</strong><small>僅供體位資訊參考</small></div></div>`;
+ html+=`<div class="section-title">問卷各項分數</div>`;
+ groups.forEach(g=>{let n=state.scores[g];html+=`<div style="font-size:13px;margin-top:9px">${g} <b style="float:right">${n}/9</b><div class="bar"><span style="width:${n/9*100}%"></span></div></div>`});
+ html+=`<div class="section-title">健康檢查資料整理</div><p style="font-size:13px">已輸入的檢查項目會列於下方；未輸入項目不作推測。</p><div class="grid">`;
+ const fields=[['sbp','收縮壓','mmHg'],['dbp','舒張壓','mmHg'],['glucose','空腹血糖','mg/dL'],['a1c','HbA1c','%'],['tc','總膽固醇','mg/dL'],['ldl','LDL','mg/dL'],['hdl','HDL','mg/dL'],['tg','三酸甘油脂','mg/dL'],['ast','AST','U/L'],['alt','ALT','U/L'],['creatinine','肌酸酐','mg/dL'],['egfr','eGFR','mL/min/1.73m²']];
+ fields.forEach(f=>{if(val(f[0]))html+=`<div class="metric"><small>${f[1]}</small><strong>${val(f[0])}</strong><small>${f[2]}</small></div>`});html+='</div>';
+ if(labAlerts.length)html+=`<div class="alert">${labAlerts.map(x=>'• '+x).join('<br>')}<br>以上為提醒條件，不代表診斷；請對照檢驗單參考區間。</div>`;
+ else html+=`<div class="alert good">目前未觸發系統內建的數值提醒條件。這不代表所有檢查結果均正常，仍請以正式報告為準。</div>`;
+ document.getElementById('analysisOutput').innerHTML=html;
+ state.notes=labAlerts;makeRecipes(top?top[0]:'',cond);makeSafety(cond);checkInteractions();
+ buildReport();go('recommendations');
+}
+const recipes=[
+{name:'南瓜小米粥',type:'溫和日常飲食',time:'約 25 分鐘',tags:['南瓜','小米','日常主食'],why:'以全穀雜糧與蔬菜作為日常飲食變化，口感柔軟，適合當作一般餐食選項。',ing:['小米 1/3 杯','南瓜 150 g','水適量'],how:'小米洗淨後加水煮滾，放入切塊南瓜，以小火煮至軟熟即可。',caution:'糖尿病或需控制醣類者，請留意小米與南瓜的總醣量並調整份量。'},
+{name:'香菇豆腐蔬菜湯',type:'清爽均衡餐食',time:'約 20 分鐘',tags:['豆腐','香菇','蔬菜'],why:'提供植物性蛋白質與蔬菜，可搭配全穀飯作為均衡的一餐。',ing:['板豆腐 1/2 盒','香菇 3 朵','青菜 1 碗','水適量'],how:'香菇切片煮熟，加入豆腐與青菜，煮熟後以少量調味即可。',caution:'黃豆過敏者避免食用；腎臟疾病或需限鉀、限磷者，請先詢問營養師。'},
+{name:'黑芝麻燕麥糊',type:'全穀與種子點心',time:'約 10 分鐘',tags:['燕麥','黑芝麻','無額外加糖'],why:'以燕麥與種子類增加膳食纖維及食物多樣性，適合作為一般點心靈感。',ing:['無糖燕麥 30 g','無糖芝麻粉 1 茶匙','低脂牛奶或無糖豆漿 200 mL'],how:'燕麥加液體煮至軟化，起鍋前拌入芝麻粉即可。',caution:'芝麻、牛奶或黃豆過敏者需替換食材；依個人熱量及營養需求調整。'},
+{name:'山藥雞肉蔬菜湯',type:'蛋白質與蔬菜搭配',time:'約 30 分鐘',tags:['雞肉','山藥','蔬菜'],why:'含蛋白質食材與蔬菜，可作為日常均衡飲食的一部分。',ing:['去皮雞肉 100 g','山藥 100 g','紅蘿蔔與青菜適量','水適量'],how:'雞肉切塊煮熟，加入山藥與紅蘿蔔燉煮，最後加入青菜煮熟。',caution:'腎臟疾病或需限制蛋白質、鉀、磷者，食材與份量應由醫療營養專業人員評估。'}
+];
+function makeRecipes(type,cond){
+ let order=[...recipes];
+ if(type==='氣虛傾向'||type==='陽虛傾向')order=[recipes[0],recipes[3],recipes[1],recipes[2]];
+ if(type==='陰虛傾向'||type==='濕熱傾向')order=[recipes[1],recipes[2],recipes[0],recipes[3]];
+ if(type==='痰濕傾向')order=[recipes[1],recipes[3],recipes[0],recipes[2]];
+ let allergy=val('allergy').toLowerCase();
+ let cards=order.map(r=>`<article class="recipe"><h3>${r.name}</h3><div class="meta">${r.type} · ${r.time}</div><div>${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><p><b>推薦作為：</b>${r.why}</p><p><b>食材：</b></p><ul>${r.ing.map(x=>'<li>'+x+'</li>').join('')}</ul><p><b>作法：</b>${r.how}</p><p class="alert">${r.caution}</p></article>`).join('');
+ document.getElementById('recipes').innerHTML=cards+'<div class="source-note">食譜為一般食材搭配示例，不宣稱治療或改善特定體質；均衡飲食概念可參考衛生福利部國民健康署成人健康體位與健康飲食衛教。若有慢性病或特殊營養需求，請由營養師個別調整。</div>';
+}
+function makeSafety(cond){
+ let alerts=[];
+ if(cond.includes('腎臟疾病'))alerts.push('有腎臟疾病：水分、蛋白質、鉀、磷及鈉的需求需依腎功能與醫囑個別調整，不宜直接套用一般食譜。');
+ if(cond.includes('糖尿病'))alerts.push('有糖尿病：需留意全穀、南瓜、燕麥等食物的醣類總量與份量，並配合個人血糖管理計畫。');
+ if(cond.includes('高血壓')||cond.includes('心血管疾病'))alerts.push('有高血壓或心血管疾病：建議留意鈉含量，避免高鹽調味及加工食品。');
+ if(cond.includes('肝臟疾病'))alerts.push('有肝臟疾病：飲食及營養補充應依肝功能、病程與醫囑調整。');
+ if(cond.includes('懷孕／哺乳'))alerts.push('懷孕或哺乳期間：不要自行使用中藥材、濃縮草本或藥膳補品，先諮詢醫療專業人員。');
+ if(val('meds')&&val('meds')!=='無')alerts.push('目前有用藥／保健品紀錄：任何藥材、草本產品或補充品可能有交互作用，請先讓醫師或藥師確認。');
+ if(val('allergy')&&val('allergy')!=='無')alerts.push('請逐一核對食譜食材與過敏原；若含有已知過敏食材，請完全避免並更換。');
+ if(cond.includes('胃腸疾病'))alerts.push('有胃腸疾病：依個人耐受程度調整食物質地、油脂及纖維量。');
+ if(!alerts.length)alerts.push('仍請留意個人過敏、食物耐受度與營養需求；如有慢性病或正在服藥，使用任何藥膳前先諮詢專業人員。');
+ document.getElementById('safetyOutput').innerHTML=`<div class="section-title">個人化安全提醒</div><div class="alert danger">${alerts.map(a=>'• '+a).join('<br>')}</div><p style="font-size:12px;color:#718076">本系統推薦的是一般食材料理，不包含依體質開立中藥材或劑量。問卷排序只用於展示規則式推薦流程，不能作為醫療決策。</p>`;
+ state.safety=alerts;
+}
+function buildReport(){
+ let name=val('name')||'未填寫';let age=val('age')||'未填寫';let sex=val('sex')||'未填寫';let cond=selected('conditions');let top=Object.entries(state.scores||{}).filter(x=>x[0]!=='平和傾向').sort((a,b)=>b[1]-a[1])[0];
+ let bmi=state.bmi?state.bmi.toFixed(1):'未提供';
+ let lab=[['收縮壓','sbp','mmHg'],['舒張壓','dbp','mmHg'],['空腹血糖','glucose','mg/dL'],['HbA1c','a1c','%'],['總膽固醇','tc','mg/dL'],['LDL','ldl','mg/dL'],['HDL','hdl','mg/dL'],['三酸甘油脂','tg','mg/dL'],['AST','ast','U/L'],['ALT','alt','U/L'],['肌酸酐','creatinine','mg/dL'],['eGFR','egfr','mL/min/1.73m²']].filter(x=>val(x[1]));
+ let scores=groups.map(g=>`<li>${g}：${state.scores?.[g]??0}／9</li>`).join('');
+ document.getElementById('reportContent').innerHTML=`<h3>本草養生｜個人健康評估摘要</h3><p><b>姓名／代稱：</b>${escapeHTML(name)}　<b>年齡：</b>${escapeHTML(age)}　<b>性別：</b>${escapeHTML(sex)}</p><p><b>身高／體重：</b>${val('height')||'未提供'} cm／${val('weight')||'未提供'} kg　<b>BMI：</b>${bmi}</p><p><b>健康狀況：</b>${escapeHTML(cond.join('、')||'未填寫')}</p><hr><h4>一、中醫體質問卷結果</h4><p>主要問卷傾向：<b>${top&&top[1]>0?top[0]:'尚無明顯傾向'}</b>。此結果為簡化問卷的分數排序，並非中醫診斷。</p><ul>${scores}</ul><h4>二、健康檢查資料</h4>${lab.length?'<ul>'+lab.map(x=>`<li>${x[0]}：${val(x[1])} ${x[2]}</li>`).join('')+'</ul>':'<p>尚未輸入檢查數值。</p>'}<p>${escapeHTML(val('labnote'))}</p><h4>三、生活型態</h4><p>飲水：${escapeHTML(val('water')||'未填寫')}；運動：${escapeHTML(val('exercise')||'未填寫')}；睡眠：${escapeHTML(val('sleep')||'未填寫')}；飲食：${escapeHTML(val('diet')||'未填寫')}。</p><h4>四、系統提醒</h4><ul>${(state.notes||[]).map(x=>'<li>'+escapeHTML(x)+'</li>').join('')||'<li>未觸發系統內建數值提醒；不代表檢查結果一定正常，請依正式報告判讀。</li>'}</ul><p><b>食物過敏：</b>${escapeHTML(val('allergy')||'未填寫')}；<b>用藥／保健品摘要：</b>${escapeHTML(val('meds')||'未填寫')}</p><h4>五、用藥與中藥材紀錄</h4><ul>${getMeds().map(m=>`<li>${escapeHTML(m.name)} ${escapeHTML(m.dose)} ${escapeHTML(m.freq)}</li>`).join('')||'<li>未新增詳細用藥</li>'}</ul><p><b>中藥材／藥膳：</b>${escapeHTML(val('herbs')||'未填寫')}</p><ul>${(state.interactions||[]).map(x=>`<li>${escapeHTML(x[0])}：${escapeHTML(x[1])}</li>`).join('')}</ul><h4>六、食療建議</h4><p>可參考系統所列的一般食材料理，並依個人飲食需求調整。若有慢性病、懷孕、特殊飲食限制、過敏或正在服藥，請先諮詢醫師、藥師或營養師。</p><div class="alert">重要聲明：本報告為課程／專題展示用途，不提供疾病診斷、治療、處方或個別醫療建議。健康檢查數值應由醫療專業人員依完整病史與檢驗參考區間判讀。</div>`;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetAll(){if(!confirm('確定清除目前填寫的資料並重新開始？'))return;document.querySelectorAll('input').forEach(x=>{if(x.type==='checkbox')x.checked=false;else if(x.type==='radio')x.checked=x.value==='0';else x.value=''});document.querySelectorAll('select,textarea').forEach(x=>x.selectedIndex=0);document.getElementById('questions').querySelectorAll('input[type=radio][value="0"]').forEach(x=>x.checked=true);state={scores:{},bmi:null,notes:[],recommendations:[]};go('profile')}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+if(document.getElementById('medList')) addMedRow();
+
+// 將各頁較長的資料來源收合，保留原始引用供需要時展開查看。
+document.querySelectorAll('.page-sources').forEach((box)=>{
+  if(box.querySelector('details')) return;
+  const heading=box.querySelector('h3');
+  const details=document.createElement('details');
+  details.className='source-details';
+  const summary=document.createElement('summary');
+  summary.textContent='📚 查看本頁資料來源與引用';
+  details.appendChild(summary);
+  const content=document.createElement('div');
+  content.className='source-details-content';
+  [...box.children].forEach(child=>{ if(child!==heading) content.appendChild(child); });
+  if(heading) heading.remove();
+  details.appendChild(content);
+  box.appendChild(details);
+});
+</script>
+</body>
+</html>
